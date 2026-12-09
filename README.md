@@ -1,54 +1,65 @@
-# UC3 - Email Validation
+# UC4 - Mobile Number Format Validation
 
-**Feature branch:** `feature/uc3-email`  
+**Feature branch:** `feature/uc4-mobile-format`  
 **Author:** Dheeraj Buchha
 
-## What This Feature Adds
+## Purpose
 
-This branch adds email validation to the registration system. An email address
-is accepted only when it has a local part, an `@` symbol, a domain, and a valid
-top-level domain. Optional sub-domains and separators are supported so that
-addresses such as `abc.xyz@bl.co.in` can be validated.
+UC4 validates an Indian-style mobile number that is written with a two-digit
+country code, a single space, and a ten-digit phone number.
 
-## Email Format
+A correctly formatted example is:
+
+```text
+91 9919819801
+```
+
+## Regex Used
 
 ```regex
-^[a-zA-Z0-9]+([._+-][a-zA-Z0-9]+)*@[a-zA-Z0-9]+(\.[a-zA-Z]{2,4}){1,2}$
+^[0-9]{2}\s[0-9]{10}$
 ```
 
-Breakdown:
+The regex enforces three things:
 
-- `[a-zA-Z0-9]+` - the local part starts with letters or digits.
-- `([._+-][a-zA-Z0-9]+)*` - optional separators (`_`, `.`, `+`, `-`) followed by more characters.
-- `@` - exactly one `@` symbol.
-- `[a-zA-Z0-9]+` - the domain name.
-- `(\.[a-zA-Z]{2,4}){1,2}` - one or two dot-separated top-level domains.
+1. Exactly two digits for the country code.
+2. Exactly one whitespace character after the country code.
+3. Exactly ten digits for the phone number.
 
-## Positive Cases
+## Validation Matrix
 
-- `abc@bl.co`
-- `abc.xyz@bl.co.in`
-- `abc+xyz@bl.co`
+| Input | Valid? | Explanation |
+| :--- | :--- | :--- |
+| `91 9919819801` | Yes | Two-digit code, space, ten digits. |
+| `919919819801` | No | The required space is missing. |
+| `91 991981980` | No | Only nine digits are present. |
+| `91 99198198012` | No | Eleven digits are present. |
+| `null` | No | Null input is rejected. |
 
-## Negative Cases
+## Test Suite
 
-- `abc.xyzbl.co.in` - missing `@`
-- `abc@` - missing domain
-- `abc@bl` - missing top-level domain
-- `null` - null input
+Five tests were added for UC4: one positive case and four negative cases
+(missing space, too few digits, too many digits, and null). All earlier UC1 to
+UC3 tests are retained.
 
-## Tests
-
-`UserRegistrationTest` contains four UC3 tests, including a null check and
-multi-assertion tests for valid and malformed addresses. The UC1 and UC2 tests
-continue to run on this branch.
-
-## Commands
+## How to Execute
 
 ```bash
-git checkout feature/uc3-email
+git checkout feature/uc4-mobile-format
 ./mvnw test
 ```
+
+Windows PowerShell:
+
+```powershell
+git checkout feature/uc4-mobile-format
+.\mvnw.cmd test
+```
+
+## Integration Note
+
+The `develop` branch points to this same implementation, because UC1 to UC4
+form the integrated baseline of the project.
 
 ## Author
 
