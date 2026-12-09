@@ -1,75 +1,63 @@
-# User Registration System - Develop Branch
+# UC1 - First Name Validation
 
+**Feature branch:** `feature/uc1-first-name`  
 **Author:** Dheeraj Buchha
 
-## About This Branch
+## Requirement
 
-This is the `develop` branch of the User Registration System. It contains the
-Maven project setup and the integrated implementation of the first four user
-registration use cases:
+The first name entered during registration must:
 
-- UC1 - First name validation
-- UC2 - Last name validation
-- UC3 - Email validation
-- UC4 - Mobile number format validation
+1. Start with a capital letter.
+2. Contain only alphabetic characters.
+3. Have a minimum length of three characters.
 
-The remaining use case, UC5 (password rule 1), is developed on its own feature
-branch and can be reviewed there before it is integrated.
+## Regex
 
-## Project Layout
-
-```text
-.
-├── .mvn/wrapper/maven-wrapper.properties
-├── src
-│   ├── main/java/com/bridgelabz/userregistration/UserRegistration.java
-│   └── test/java/com/bridgelabz/userregistration/UserRegistrationTest.java
-├── mvnw
-├── mvnw.cmd
-├── pom.xml
-└── README.md
+```regex
+^[A-Z][a-zA-Z]{2,}$
 ```
 
-## Validation Rules Implemented
+| Part | Meaning |
+| :--- | :--- |
+| `^[A-Z]` | The first character must be an uppercase letter. |
+| `[a-zA-Z]{2,}` | At least two more letters, uppercase or lowercase. |
+| `$` | The complete input must match. |
 
-| Use Case | Field | Regex |
+## Examples
+
+| Input | Result | Reason |
 | :--- | :--- | :--- |
-| UC1 | First name | `^[A-Z][a-zA-Z]{2,}$` |
-| UC2 | Last name | `^[A-Z][a-zA-Z]{2,}$` |
-| UC3 | Email | `^[a-zA-Z0-9]+([._+-][a-zA-Z0-9]+)*@[a-zA-Z0-9]+(\\.[a-zA-Z]{2,4}){1,2}$` |
-| UC4 | Mobile | `^[0-9]{2}\\s[0-9]{10}$` |
+| `Dheeraj` | Valid | Capital letter and seven characters. |
+| `dheeraj` | Invalid | Starts with a lowercase letter. |
+| `Dh` | Invalid | Fewer than three characters. |
+| `Dheer@j` | Invalid | Contains a special character. |
+| `Dhe123` | Invalid | Contains digits. |
+| `null` | Invalid | Null input is rejected. |
 
-Every validator rejects `null` input and uses `Pattern.matches` so that the
-whole input must satisfy the rule.
+## Test Coverage
 
-## Running the Tests
+`UserRegistrationTest` contains five UC1 tests:
 
-Use the Maven wrapper so that the correct Maven version is downloaded
-automatically.
+- A valid first name returns `true`.
+- A lowercase first name returns `false`.
+- A name shorter than three characters returns `false`.
+- A name with special characters or digits returns `false`.
+- A null first name returns `false`.
 
-On macOS or Linux:
+## Run This Branch
 
 ```bash
+git checkout feature/uc1-first-name
 ./mvnw test
 ```
 
 On Windows:
 
 ```powershell
+git checkout feature/uc1-first-name
 .\mvnw.cmd test
 ```
 
-## Related Branches
-
-| Branch | Description |
-| :--- | :--- |
-| `main` | General project documentation. |
-| `feature/uc1-first-name` | UC1 only, with a dedicated README and tests. |
-| `feature/uc2-last-name` | UC1 and UC2, with a dedicated README. |
-| `feature/uc3-email` | UC1 to UC3, with a dedicated README. |
-| `feature/uc4-mobile-format` | UC1 to UC4, with a dedicated README. |
-| `feature/uc5-password-rule1` | UC1 to UC5, with a dedicated README. |
-
 ## Author
 
-Maintained by **Dheeraj Buchha**.
+**Dheeraj Buchha**
