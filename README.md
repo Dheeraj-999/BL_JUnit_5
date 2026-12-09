@@ -1,65 +1,67 @@
-# UC4 - Mobile Number Format Validation
+# UC5 - Password Validation, Rule 1
 
-**Feature branch:** `feature/uc4-mobile-format`  
+**Feature branch:** `feature/uc5-password-rule1`  
 **Author:** Dheeraj Buchha
 
-## Purpose
+## Feature Summary
 
-UC4 validates an Indian-style mobile number that is written with a two-digit
-country code, a single space, and a ten-digit phone number.
+This branch introduces the first password rule for the user registration
+system. At this stage the only requirement is length: a password must contain
+at least eight characters. Later rules will add uppercase, numeric, and special
+character requirements.
 
-A correctly formatted example is:
+## Rule
 
-```text
-91 9919819801
-```
+> A password is valid when it contains eight or more characters.
 
-## Regex Used
+## Regex
 
 ```regex
-^[0-9]{2}\s[0-9]{10}$
+^.{8,}$
 ```
 
-The regex enforces three things:
+`^` and `$` anchor the match to the full password, `.` accepts any character,
+and `{8,}` requires at least eight repetitions.
 
-1. Exactly two digits for the country code.
-2. Exactly one whitespace character after the country code.
-3. Exactly ten digits for the phone number.
+## Sample Passwords
 
-## Validation Matrix
-
-| Input | Valid? | Explanation |
+| Password | Outcome | Why |
 | :--- | :--- | :--- |
-| `91 9919819801` | Yes | Two-digit code, space, ten digits. |
-| `919919819801` | No | The required space is missing. |
-| `91 991981980` | No | Only nine digits are present. |
-| `91 99198198012` | No | Eleven digits are present. |
-| `null` | No | Null input is rejected. |
+| `password123` | Valid | Eleven characters. |
+| `12345678` | Valid | Exactly eight characters. |
+| `pass` | Invalid | Only four characters. |
+| `null` | Invalid | Null is rejected. |
 
-## Test Suite
+## Code Added
 
-Five tests were added for UC4: one positive case and four negative cases
-(missing space, too few digits, too many digits, and null). All earlier UC1 to
-UC3 tests are retained.
+```java
+private static final String PASSWORD_RULE1_REGEX = "^.{8,}$";
 
-## How to Execute
+public boolean validatePassword(String password) {
+    if (password == null) {
+        return false;
+    }
+    return Pattern.matches(PASSWORD_RULE1_REGEX, password);
+}
+```
+
+## JUnit Coverage
+
+Three tests cover UC5:
+
+- Two valid passwords with eight or more characters.
+- A password shorter than eight characters.
+- A null password.
+
+The complete UC1 to UC4 test suite is still present, so this branch runs all
+twenty-three tests together.
+
+## Verify Locally
 
 ```bash
-git checkout feature/uc4-mobile-format
+git checkout feature/uc5-password-rule1
 ./mvnw test
 ```
-
-Windows PowerShell:
-
-```powershell
-git checkout feature/uc4-mobile-format
-.\mvnw.cmd test
-```
-
-## Integration Note
-
-The `develop` branch points to this same implementation, because UC1 to UC4
-form the integrated baseline of the project.
 
 ## Author
 
