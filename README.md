@@ -1,59 +1,54 @@
-# UC2 - Last Name Validation
+# UC3 - Email Validation
 
-**Feature branch:** `feature/uc2-last-name`  
+**Feature branch:** `feature/uc3-email`  
 **Author:** Dheeraj Buchha
 
-## Goal
+## What This Feature Adds
 
-UC2 extends the registration validator with a last name check. The last name
-follows the same format policy as the first name so that names stay consistent
-across the application.
+This branch adds email validation to the registration system. An email address
+is accepted only when it has a local part, an `@` symbol, a domain, and a valid
+top-level domain. Optional sub-domains and separators are supported so that
+addresses such as `abc.xyz@bl.co.in` can be validated.
 
-## Validation Policy
+## Email Format
 
-- The first letter must be uppercase.
-- Only letters are allowed after the first letter.
-- The total length must be at least three characters.
-- `null` values are treated as invalid.
-
-## Implementation
-
-```java
-private static final String LAST_NAME_REGEX = "^[A-Z][a-zA-Z]{2,}$";
-
-public boolean validateLastName(String lastName) {
-    if (lastName == null) {
-        return false;
-    }
-    return Pattern.matches(LAST_NAME_REGEX, lastName);
-}
+```regex
+^[a-zA-Z0-9]+([._+-][a-zA-Z0-9]+)*@[a-zA-Z0-9]+(\.[a-zA-Z]{2,4}){1,2}$
 ```
 
-## Accepted and Rejected Samples
+Breakdown:
 
-| Sample | Expected |
-| :--- | :--- |
-| `Buchha` | Accepted |
-| `buchha` | Rejected |
-| `Bu` | Rejected |
-| `B@chha` | Rejected |
-| `Buchha123` | Rejected |
-| `null` | Rejected |
+- `[a-zA-Z0-9]+` - the local part starts with letters or digits.
+- `([._+-][a-zA-Z0-9]+)*` - optional separators (`_`, `.`, `+`, `-`) followed by more characters.
+- `@` - exactly one `@` symbol.
+- `[a-zA-Z0-9]+` - the domain name.
+- `(\.[a-zA-Z]{2,4}){1,2}` - one or two dot-separated top-level domains.
 
-## Tests Added on This Branch
+## Positive Cases
 
-The UC2 test group verifies a valid last name, a lowercase start, a name that
-is too short, special characters, digits, and null input. The UC1 tests remain
-in place and still pass.
+- `abc@bl.co`
+- `abc.xyz@bl.co.in`
+- `abc+xyz@bl.co`
+
+## Negative Cases
+
+- `abc.xyzbl.co.in` - missing `@`
+- `abc@` - missing domain
+- `abc@bl` - missing top-level domain
+- `null` - null input
+
+## Tests
+
+`UserRegistrationTest` contains four UC3 tests, including a null check and
+multi-assertion tests for valid and malformed addresses. The UC1 and UC2 tests
+continue to run on this branch.
+
+## Commands
 
 ```bash
+git checkout feature/uc3-email
 ./mvnw test
 ```
-
-## Branch Relationship
-
-- Parent branch: `feature/uc1-first-name`
-- Next branch: `feature/uc3-email`
 
 ## Author
 
