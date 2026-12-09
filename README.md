@@ -1,78 +1,75 @@
-# User Registration System with JUnit 5
+# User Registration System - Develop Branch
 
-**Author:** Dheeraj Buchha  
-**Repository:** BL_JUnit_5
+**Author:** Dheeraj Buchha
 
-## Overview
+## About This Branch
 
-The User Registration System is a Java application that validates user registration details with Regular Expressions (Regex). It follows Test-Driven Development (TDD) practices and uses JUnit 5 for unit testing.
+This is the `develop` branch of the User Registration System. It contains the
+Maven project setup and the integrated implementation of the first four user
+registration use cases:
 
-The project is intentionally split across branches so that each use case can be reviewed and tested independently before the complete implementation is integrated on the `develop` branch.
+- UC1 - First name validation
+- UC2 - Last name validation
+- UC3 - Email validation
+- UC4 - Mobile number format validation
 
-## Git Branching Strategy
+The remaining use case, UC5 (password rule 1), is developed on its own feature
+branch and can be reviewed there before it is integrated.
 
-| Branch | Purpose |
-| :--- | :--- |
-| `main` | General project documentation (this README). |
-| `develop` | Integrated implementation of the first four use cases (UC1 to UC4). |
-| `feature/uc1-first-name` | First name validation and its JUnit tests. |
-| `feature/uc2-last-name` | Last name validation and its JUnit tests. |
-| `feature/uc3-email` | Email validation and its JUnit tests. |
-| `feature/uc4-mobile-format` | Mobile number format validation and its JUnit tests. |
-| `feature/uc5-password-rule1` | Password rule 1 (minimum 8 characters) validation and its JUnit tests. |
+## Project Layout
 
-Every feature branch contains its own README describing the requirement, the regex used, the test coverage, and how to run that branch.
+```text
+.
+├── .mvn/wrapper/maven-wrapper.properties
+├── src
+│   ├── main/java/com/bridgelabz/userregistration/UserRegistration.java
+│   └── test/java/com/bridgelabz/userregistration/UserRegistrationTest.java
+├── mvnw
+├── mvnw.cmd
+├── pom.xml
+└── README.md
+```
 
-## Use Cases Covered
+## Validation Rules Implemented
 
-| Use Case | Description | Rules / Requirements |
+| Use Case | Field | Regex |
 | :--- | :--- | :--- |
-| **UC 1** | First Name Validation | Starts with a capital letter and has a minimum of 3 characters (`^[A-Z][a-zA-Z]{2,}$`). |
-| **UC 2** | Last Name Validation | Starts with a capital letter and has a minimum of 3 characters (`^[A-Z][a-zA-Z]{2,}$`). |
-| **UC 3** | Email Validation | Matches mandatory components (`abc`, `bl`, `co`) and optional components (`xyz`, `in`) with precise `@` and `.` positions. |
-| **UC 4** | Mobile Format Validation | Country code followed by a space and a 10-digit phone number (for example, `91 9919819801`). |
-| **UC 5** | Password Validation - Rule 1 | Password must contain a minimum of 8 characters. |
-| **UC 6** | Password Validation - Rule 2 | Password must contain at least one uppercase character. |
-| **UC 7** | Password Validation - Rule 3 | Password must contain at least one numeric character. |
-| **UC 8** | Password Validation - Rule 4 | Password must contain exactly one special character. |
-| **UC 9** | Email Samples Verification | Accepts all valid email samples and rejects the invalid samples from the specification. |
-| **UC 10** | Comprehensive JUnit Tests | Adds happy (successful validation) and sad (failed validation) JUnit test cases for all inputs. |
-| **UC 11** | Parameterized Email Tests | Uses JUnit parameterized tests to validate multiple email entries dynamically. |
+| UC1 | First name | `^[A-Z][a-zA-Z]{2,}$` |
+| UC2 | Last name | `^[A-Z][a-zA-Z]{2,}$` |
+| UC3 | Email | `^[a-zA-Z0-9]+([._+-][a-zA-Z0-9]+)*@[a-zA-Z0-9]+(\\.[a-zA-Z]{2,4}){1,2}$` |
+| UC4 | Mobile | `^[0-9]{2}\\s[0-9]{10}$` |
 
-## Technologies Used
+Every validator rejects `null` input and uses `Pattern.matches` so that the
+whole input must satisfy the rule.
 
-- **Language:** Java 17+
-- **Testing Framework:** JUnit Jupiter 5.10.2
-- **Build Tool:** Apache Maven
-- **Version Control:** Git and GitHub
+## Running the Tests
 
-## Getting Started
+Use the Maven wrapper so that the correct Maven version is downloaded
+automatically.
 
-1. Clone the repository:
+On macOS or Linux:
 
-   ```bash
-   git clone https://github.com/Dheeraj-999/BL_JUnit_5.git
-   cd BL_JUnit_5
-   ```
+```bash
+./mvnw test
+```
 
-2. Switch to the branch you want to review:
+On Windows:
 
-   ```bash
-   git checkout develop
-   ```
+```powershell
+.\mvnw.cmd test
+```
 
-3. Run the test suite with the Maven wrapper:
+## Related Branches
 
-   ```bash
-   ./mvnw test
-   ```
-
-   On Windows:
-
-   ```powershell
-   .\mvnw.cmd test
-   ```
+| Branch | Description |
+| :--- | :--- |
+| `main` | General project documentation. |
+| `feature/uc1-first-name` | UC1 only, with a dedicated README and tests. |
+| `feature/uc2-last-name` | UC1 and UC2, with a dedicated README. |
+| `feature/uc3-email` | UC1 to UC3, with a dedicated README. |
+| `feature/uc4-mobile-format` | UC1 to UC4, with a dedicated README. |
+| `feature/uc5-password-rule1` | UC1 to UC5, with a dedicated README. |
 
 ## Author
 
-**Dheeraj Buchha**
+Maintained by **Dheeraj Buchha**.
